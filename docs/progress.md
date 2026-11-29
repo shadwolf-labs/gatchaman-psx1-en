@@ -38,7 +38,11 @@
 
 **Needs the user**
 1. Review group 1 (docs/scenes.md; disc test_r1, see below) and the title screen.
-2. Boss names (pictures): 鉄獣 = "Iron Beast"? and マグネチェック = "Magne Check"? (docs/GLOSSARY.md, "proposed").
-3. Jinpei calls Ken アニキ and Jun お姉ちゃん: "Big Brother" / "Sis" OK?
 
 **Next step**: user review (group 1), then boss cards and gallery message checked in play.
+
+## 2026-11-29 - User answers
+- User approved the boss names (Iron Beast, Turtle King, Sniper Squad, Heavy Cobra, Snake 828, Magne Check) and
+  Jinpei's "Big Brother" / "Sis": marked "user" in docs/GLOSSARY.md. No change to the game needed.
+
+**Next step**: user review of group 1 (test_r1: title screen, scenes 0-1).

@@ -18,8 +18,8 @@ Battle of the Planets / G-Force. **Status**: user = decided by the user; propose
 | 科学忍者隊 | Science Ninja Team | user |
 | ガッチャマン(達/諸君) | Gatchaman (Ken's title; "Gatchaman" also used for the whole team, as in the Japanese) | user |
 | Ｇ１号 / Ｇ１ … | G-1 (Ken), G-2 (Joe), G-3 (Jun), G-4 (Jinpei), G-5 (Ryu) | user |
-| お姉ちゃん (Jinpei about Jun) | Sis | proposed |
-| アニキ (Jinpei to Ken) | Big Brother | proposed |
+| お姉ちゃん (Jinpei about Jun) | Sis | user |
+| アニキ (Jinpei to Ken) | Big Brother | user |
 
 ## Places, machines, moves
 | Japanese | English | Status |
@@ -39,11 +39,11 @@ Battle of the Planets / G-Force. **Status**: user = decided by the user; propose
 ## Boss title cards (pictures, stages 1B-4B)
 | Japanese | English | Status |
 |---|---|---|
-| 鉄獣 | Iron Beast | proposed (ask: "Iron Beast" or "Mecha") |
-| 鉄獣タートル・キング | Iron Beast / Turtle King | proposed |
-| 狙撃集団ヘビーコブラ | Sniper Squad / Heavy Cobra | proposed |
-| 鉄獣スネーク828 | Iron Beast / Snake 828 | proposed |
-| 鉄獣マグネチェック | Iron Beast / Magne Check | proposed (ask: spelling) |
+| 鉄獣 | Iron Beast | user |
+| 鉄獣タートル・キング | Iron Beast / Turtle King | user |
+| 狙撃集団ヘビーコブラ | Sniper Squad / Heavy Cobra | user |
+| 鉄獣スネーク828 | Iron Beast / Snake 828 | user |
+| 鉄獣マグネチェック | Iron Beast / Magne Check | user |
 
 ## Title and system
 | Japanese | English | Status |
