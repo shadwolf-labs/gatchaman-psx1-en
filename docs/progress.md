@@ -59,4 +59,10 @@
   `Down = SDL-0/DPadDown & SDL-0/DPadLeft` (a two-button combination) for Pad1; it was already there before this
   project (same line in Yamato PSX\work\duckstation\settings.ini, 2026-11-28). Not changed: the user's settings.
 
-**Needs the user**: whether to fix the Down binding in DuckStation; a play test on test_play.
+User fixed the Down binding and approved group 1 (title + scenes 0-1) and the story order on test_play.
+- Script spreadsheet script/Gatchaman_script.xlsx made (tools/export_script.py rewritten for this game; 145 texts,
+  Japanese / English / English as shown / where used). Not in git.
+- Deleted test_r1 and test_j13 (replaced by test_play, confirmed good by the user).
+
+**Next step**: review groups 2-8; see the boss title cards and the gallery notice in play; real-hardware check;
+release when the user says the game is done.
