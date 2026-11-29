@@ -1,6 +1,6 @@
 """Build a translated test disc: script/en/*.json -> program text -> test_NAME/Gatchaman_NAME.cue
 
-  python -X utf8 -I tools/build.py NAME [--release] [--jump SCENE]
+  python -X utf8 tools/build.py NAME [--release] [--jump SCENE]     (no -I: the picture tools use Pillow/numpy)
 
 - Story boxes are word-wrapped with the game's own letter widths (font ARAKAWA, table built at $801EDC48):
   WRAP pixels per line, at most LINES lines (checked on screen, NOTES.md). Every box ends with a new line,
@@ -163,7 +163,18 @@ def build(name, release=False, jump=None, report=print):
         assert not release, "jumps are for test discs only"
         import jump as jumpmod
         jumpmod.patch(d, jump)
-    return build_disc.build(name, {"/" + paths.EXE: bytes(d)}, log=lambda *a: None)
+    files = {"/" + paths.EXE: bytes(d)}
+    files.update(pictures(report))
+    return build_disc.build(name, files, log=lambda *a: None)
+
+
+def pictures(report=print):
+    """Translated picture archives (Pillow/numpy: run build.py without -I)."""
+    import title
+    out = {"/DATA/GRAPHICS/TITLE.ARC": title.title_arc()}
+    for k, v in out.items():
+        report(f"{k}: {len(v)} bytes")
+    return out
 
 
 def main():
