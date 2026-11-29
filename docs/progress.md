@@ -21,6 +21,8 @@
   counting days), no lyrics. So there is nothing to subtitle.
 - GALLERY ("NO PICTURES") and OPTION screens checked: already English.
 - Release tool adapted: trial patch 0.7 MB, checked by applying it (tools/release.py).
+- Redump check (later, over http as the user advised): your .bin matches Redump disc 3420 exactly (size, CRC32,
+  MD5, SHA-1), so the patch will fit the standard dump.
 
 **Learned**
 - PCSX-Redux stalls on this game; DuckStation works. Window key presses do not reach DuckStation here, so
@@ -33,8 +35,6 @@
 - Scenes 13-14 cannot be reached by a plain jump (they run over the last stage): shown in a preview instead.
 - Boss title cards: built and packed, not yet seen in the game (they appear when the stage-B boss arrives).
 - "Added to the gallery." message: not yet seen (appears after clearing a character's stages).
-- Redump check of the original disc: redump.org refused the connection tonight. Checksums of your .bin are in
-  NOTES.md; to compare before the release.
 
 **Needs the user**
 1. Review group 1 (docs/scenes.md; disc test_r1, see below) and the title screen.

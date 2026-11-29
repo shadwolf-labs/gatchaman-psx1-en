@@ -3,7 +3,7 @@
 Translation only (not a port), done the same way as the Iscandar translation (..\..\Yamato PSX).
 Original disc: `Simple Character 2000 Series Vol. 08 - Kagaku Ninja-tai Gatchaman - The Shooting (Japan).bin/.cue`,
 one MODE2/2352 track, 176,863,344 bytes (75,197 sectors), md5 c2c660722609393075a6c0273803c610,
-CRC32 8E2BD779 (compare with Redump before release). (c) Tatsunoko / Bandai / D3 Publisher / Warashi 2002.
+CRC32 8E2BD779, SHA-1 74b22d79a2e572bbf8ecf5da684123683477909a: matches Redump disc 3420 (http://redump.org/disc/3420/, checked 2026-11-29; the site works over http only). (c) Tatsunoko / Bandai / D3 Publisher / Warashi 2002.
 
 ## Disc (checked 2026-11-29)
 - SYSTEM.CNF boots SLPS_034.44 (PS-X EXE, loads at $800F0000, 0x60800 bytes, entry $80125E48, stack $801FFF00).

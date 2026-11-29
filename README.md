@@ -30,7 +30,7 @@ the right dump.
 
 | Your copy | Size | CRC32 | MD5 |
 |---|---|---|---|
-| `Simple Character 2000 Series Vol. 08 - Kagaku Ninja-tai Gatchaman - The Shooting (Japan).bin` | 176,863,344 | 8E2BD779 | c2c660722609393075a6c0273803c610 |
+| `Simple Character 2000 Series Vol. 08 - Kagaku Ninja-tai Gatchaman - The Shooting (Japan).bin` ([Redump](http://redump.org/disc/3420/)) | 176,863,344 | 8E2BD779 | c2c660722609393075a6c0273803c610 |
 
 The patched game is meant to run on a real PlayStation; it was tested in DuckStation.
 
