@@ -1,5 +1,8 @@
-import struct,sys
-d=open('work/disc/SLPS_019.00','rb').read(); base=0x8010e800
+"""Call tree: who calls the function containing ADDRESS (3 levels).  python -I tools/callers.py ADDR..."""
+import os,struct,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import paths
+d=open(os.path.join(paths.DISCDIR,paths.EXE),'rb').read(); base=paths.EXE_BASE
 w=[struct.unpack_from('<I',d,0x800+i)[0] for i in range(0,len(d)-0x800,4)]
 def fstart(a):
     i=(a-base)>>2

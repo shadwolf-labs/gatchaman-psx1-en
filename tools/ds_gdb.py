@@ -24,6 +24,16 @@ import paths
 NAMES = ("zero at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t6 t7 s0 s1 s2 s3 s4 s5 s6 s7 t8 t9 k0 k1 gp sp fp ra "
          "sr lo hi bad cause pc").split()
 INI = os.path.join(paths.EXT, "duckstation", "settings.ini")
+KEYS = ((b"Start", b"Return"), (b"Cross", b"K"), (b"Circle", b"L"), (b"Square", b"J"), (b"Triangle", b"I"),
+        (b"Up", b"W"), (b"Down", b"S"), (b"Left", b"A"), (b"Right", b"D"), (b"Select", b"Backspace"),
+        (b"L1", b"Q"), (b"R1", b"E"), (b"L2", b"Z"), (b"R2", b"C"))
+# Game input without the window (keyboard messages do not reach this DuckStation, 2026-11-29): stop where the
+# game reads port 1's libpad buffer (PadInitDirect buffer $801E8F78; reader $80117474, buffer read at PAD_BP)
+# and write the button bytes there. Bits as decoded by the game: 1 = pressed.
+PAD_BP, PAD_BUF = 0x801174E0, 0x801E8F78
+BUTTONS = {"select": 0x0100, "start": 0x0800, "up": 0x1000, "right": 0x2000, "down": 0x4000, "left": 0x8000,
+           "l2": 0x0001, "r2": 0x0002, "l1": 0x0004, "r1": 0x0008, "triangle": 0x0010, "circle": 0x0020,
+           "cross": 0x0040, "square": 0x0080}
 
 
 class Session:
@@ -34,10 +44,22 @@ class Session:
 
     # --- launching -------------------------------------------------------------------------------------
     def __enter__(self):
-        backup = open(INI, "rb").read()
+        self.backup = backup = open(INI, "rb").read()
         try:
+            # keyboard bindings for this run (extra lines next to the controller ones; ds_keys.ps1 names)
+            # (DuckStation reads one binding per button: the controller lines are left out for this run)
+            kb = b"".join(b"%s = Keyboard/%s\r\n" % kv for kv in KEYS)
+            buttons = {k for k, _ in KEYS}
+            lines, sect = [], None
+            for ln in backup.split(b"\r\n"):
+                if ln.startswith(b"["):
+                    sect = ln
+                if sect == b"[Pad1]" and ln.split(b" = ")[0] in buttons:
+                    continue
+                lines.append(ln)
+            text = b"\r\n".join(lines).replace(b"[Pad1]\r\n", b"[Pad1]\r\n" + kb, 1)
             with open(INI, "wb") as f:   # binary: keep the file's own line endings
-                f.write(backup.rstrip() + b"\r\n\r\n[Debug]\r\nEnableGDBServer = true\r\nGDBServerPort = %d\r\n" % self.port)
+                f.write(text.rstrip() + b"\r\n\r\n[Debug]\r\nEnableGDBServer = true\r\nGDBServerPort = %d\r\n" % self.port)
             args = [paths.DUCKSTATION, "-batch"]
             if self.state:
                 args += ["-statefile", os.path.abspath(self.state)]
@@ -51,14 +73,17 @@ class Session:
                     if time.time() > deadline:
                         raise
                     time.sleep(0.3)
-        finally:
-            time.sleep(1)
-            with open(INI, "wb") as f:
-                f.write(backup)
+        except BaseException:
+            self._restore()
+            raise
         self.s.settimeout(None)
         self.buf = b""
         self.interrupt()
         return self
+
+    def _restore(self):
+        with open(INI, "wb") as f:
+            f.write(self.backup)
 
     def __exit__(self, *exc):
         try:
@@ -69,6 +94,7 @@ class Session:
                 self.proc.wait(20)
             except subprocess.TimeoutExpired:
                 self.proc.kill()
+            self._restore()   # settings kept for the whole run (bindings are read when the game starts)
 
     # --- GDB remote protocol ---------------------------------------------------------------------------
     def _send(self, body):
@@ -155,6 +181,49 @@ class Session:
         subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
                         os.path.join(paths.ROOT, "tools", "ds_keys.ps1"), "-ProcessId", str(self.proc.pid),
                         "-HoldMs", str(hold_ms), "-Keys", ",".join(names)], capture_output=True)
+
+    def pad(self, names, frames=4, release=4):
+        """Hold buttons ('start', 'cross+up' ...) for `frames` game frames, then nothing for `release` frames."""
+        mask = 0
+        for n in names.split("+"):
+            mask |= BUTTONS[n.lower()]
+        self.bp(PAD_BP)
+        try:
+            for i in range(frames + release):
+                r = self.cont(10)
+                if r is None or r["s1"] != PAD_BUF:
+                    continue
+                m = mask if i < frames else 0
+                self.write(PAD_BUF + 2, bytes(((~m >> 8) & 0xFF, ~m & 0xFF)))
+        finally:
+            self.unbp(PAD_BP)
+
+    def shot(self, path):
+        """Picture of DuckStation's window (works while paused)."""
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+                        os.path.join(paths.ROOT, "tools", "capture_window.ps1"), "-ProcessId", str(self.proc.pid),
+                        "-Out", os.path.abspath(path)], capture_output=True)
+
+    def play(self, steps, outdir=None):
+        """steps: 'wait:SECONDS', 'pad:BUTTONS[:FRAMES]', 'shot:NAME'. Game paused at the end."""
+        for s in steps:
+            kind, val = s.split(":", 1)
+            if kind == "wait":
+                if self.cont(float(val)):
+                    return self.regs()       # a breakpoint stopped the game
+            elif kind == "key":            # window key (does not reach the game here; kept for other setups)
+                self._send(b"c")
+                time.sleep(0.1)
+                self.keys(*val.split("+"))
+                time.sleep(0.2)
+                self.interrupt()
+            elif kind == "pad":            # pad:start / pad:cross+up / pad:start:30 (frames held)
+                name, _, n = val.partition(":")
+                self.pad(name, int(n) if n else 4)
+            elif kind == "shot":
+                self.shot(os.path.join(outdir, val + ".png"))
+        return None
 
     def run_keys(self, plan):
         """plan: list of (seconds_to_run, key or None). Runs the game, pressing keys in between."""
