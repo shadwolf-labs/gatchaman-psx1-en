@@ -16,8 +16,10 @@
   4 stage-select name plates (KEN / JOE / JUN / JINPEI), checked in the game; 4 boss title cards (built).
 - Review discs: tools/jump.py plays two chosen scenes after STAGE SELECT (docs/scenes.md); scenes 13-14 through a
   "finale preview".
-- Sound: no speech found. The sound-effect bank (80 clips) has none (Whisper); XA.XA = 8 music tracks (Whisper
-  run on all 8: see "Sound" below). So no subtitles are needed.
+- Sound: no speech anywhere. The sound-effect bank (80 clips): Whisper finds nothing. XA.XA = 8 music tracks:
+  Whisper gives only its usual hallucinations on music ("please subscribe", "see you in the next video",
+  counting days), no lyrics. So there is nothing to subtitle.
+- GALLERY ("NO PICTURES") and OPTION screens checked: already English.
 - Release tool adapted: trial patch 0.7 MB, checked by applying it (tools/release.py).
 
 **Learned**
