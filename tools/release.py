@@ -1,7 +1,7 @@
 """Release: build the disc without test hooks, make the xdelta (VCDIFF) patch against the original Redump .bin,
 check it by applying it to the original, and write work/release/.
 
-  python -X utf8 -I tools/release.py [VERSION]
+  python -X utf8 tools/release.py [VERSION]      (no -I: the picture tools use Pillow/numpy)
 
 The patch is made with tools/vcdiff.py windows (xdelta3-compatible, checks the source file). Moved files sit
 elsewhere on the patched disc, so each 64-sector window takes its source from wherever the same data was on the
@@ -67,31 +67,26 @@ def make(src, tgt, log=print):
     return bytes(out)
 
 
-# Redump source of each version (checked against Redump's PlayStation DAT, 2026-11-28). Each version is built
-# from its own disc: run once per version (YM_VER=rev0 / rev1).
-SOURCES = {
-    "rev0": ("Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan)", "946e26166319fe14db27ac784ebba119"),
-    "rev1": ("Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1)", "6a90f1721c6176d42c6a3ac35f5d538d"),
-}
+# The source disc (paths.NAME / paths.MD5). Redump check: see NOTES.md (to confirm before the release).
 
 
 def main():
     version = sys.argv[1] if len(sys.argv) > 1 else "test"
-    title, md5 = SOURCES[paths.VER]
+    title, md5 = paths.NAME, paths.MD5
     src = open(paths.BIN, "rb").read()
-    assert hashlib.md5(src).hexdigest() == md5, "not the Redump dump: " + paths.BIN
-    cue = build.build("release_" + paths.VER, release=True)
+    assert hashlib.md5(src).hexdigest() == md5, "not the expected dump: " + paths.BIN
+    cue = build.build("release", release=True)
     tgt = open(cue[:-4] + ".bin", "rb").read()
     out = os.path.join(paths.ROOT, "work", "release")
     os.makedirs(out, exist_ok=True)
-    print("%s translated disc: %d bytes, crc32 %08X, md5 %s, sha1 %s" % (paths.VER, len(tgt), zlib.crc32(tgt),
+    print("translated disc: %d bytes, crc32 %08X, md5 %s, sha1 %s" % (len(tgt), zlib.crc32(tgt),
           hashlib.md5(tgt).hexdigest(), hashlib.sha1(tgt).hexdigest()))
     patch = make(src, tgt)
     assert vcdiff.apply(src, patch) == tgt, "patch does not reproduce the disc"
     name = "%s [English %s].xdelta" % (title, version)
     open(os.path.join(out, name), "wb").write(patch)
     print("patch %s: %.1f MB; applied to the Redump dump it gives the translated disc" % (name, len(patch) / 1e6))
-    shutil.copyfile(cue[:-4] + ".bin", os.path.join(out, "check_%s.bin" % paths.VER))   # for testing in patchers
+    shutil.copyfile(cue[:-4] + ".bin", os.path.join(out, "check.bin"))   # for testing in patchers
     shutil.rmtree(os.path.dirname(cue))
 
 
