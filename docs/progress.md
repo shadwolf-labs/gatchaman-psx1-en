@@ -74,5 +74,7 @@ User fixed the Down binding and approved group 1 (title + scenes 0-1) and the st
 - tools/deltapatcher_test.ps1: Delta Patcher path made relative (it held the Windows user folder).
 - Memory cards (save/load) were not separately play-tested by the user; the "no save file" screen was checked.
 
-**Next step**: push to github.com/shadwolf-labs/gatchaman-psx1-en, tag v1.0, GitHub release with the patch and
-README.txt.
+- Pushed to github.com/shadwolf-labs/gatchaman-psx1-en (main, 14 commits, all shadwolf-labs) and tag v1.0.
+  No GitHub CLI on this PC, so the release page (with the .xdelta and README.txt) is made by the user on the website.
+
+**Next step**: user creates the v1.0 release page with work/release/*[English 1.0].xdelta and README.txt.
