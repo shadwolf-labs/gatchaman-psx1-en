@@ -171,7 +171,9 @@ def build(name, release=False, jump=None, report=print):
 def pictures(report=print):
     """Translated picture archives (Pillow/numpy: run build.py without -I)."""
     import title
+    import names
     out = {"/DATA/GRAPHICS/TITLE.ARC": title.title_arc()}
+    out.update(names.archives())
     for k, v in out.items():
         report(f"{k}: {len(v)} bytes")
     return out
