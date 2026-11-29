@@ -19,7 +19,7 @@
  "mc15": " or more free blocks are needed.\nPlease insert another memory card.\n{EXIT}",
  "mc16": "Loading...\n",
  "mc17": "Saving...\n",
- "mc18": "The save data in use was not found.\n\n",
+ "mc18": "The save data in use is missing.\n\n",
  "mc19": "Stop saving?\n\n{YESNO}",
  "mc20": "Saving to the memory card.\n\nIs that all right?\n{YESNO}",
  "mc21": " will be loaded.\n\nIs that all right?\n{YESNO}",

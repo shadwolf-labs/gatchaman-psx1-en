@@ -78,7 +78,12 @@ EXIT = "\t" * 11 + "Press × to exit"   # × = the Shift-JIS character, as in th
 
 
 def system_text(s):
-    return s.replace("{YESNO}", YESNO).replace("{EXIT}", EXIT)
+    """Memory-card texts: the game moves down 16 px after a line that holds a Shift-JIS character, 10 px after an
+    ASCII-only line; these screens are laid out for 16 px (Japanese), so every line that ends with a new line
+    gets an invisible full-width space at its end."""
+    s = s.replace("{YESNO}", YESNO).replace("{EXIT}", EXIT)
+    lines = s.split("\n")
+    return "\n".join([ln + "　" if ln else ln for ln in lines[:-1]] + lines[-1:])
 
 
 class Block:
