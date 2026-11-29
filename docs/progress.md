@@ -46,3 +46,17 @@
   Jinpei's "Big Brother" / "Sis": marked "user" in docs/GLOSSARY.md. No change to the game needed.
 
 **Next step**: user review of group 1 (test_r1: title screen, scenes 0-1).
+
+## 2026-11-29 - User play test: scene order and d-pad
+- Scenes "out of order / repeated" on test_r1: caused by the test-only scene jump (it plays Ken's scenes 0-1 in
+  place of the chosen character's briefing; the game then goes on normally, so scene 1 repeats). Built test_play
+  (no jump, same as a release build) for playing in the real order; checked: title -> stage select -> Ken's
+  briefing in the right order (captures/play_chk).
+- PCSX-Redux freeze re-checked with the untouched original disc (MD5 verified): freezes after the PlayStation logo,
+  same as before (captures/redux_orig_us). Not caused by the translation.
+- D-pad: the game's program is unchanged outside the text, the text pointers and the test-only jump call
+  (byte comparison of test_r1's program with the original). The shared DuckStation settings have
+  `Down = SDL-0/DPadDown & SDL-0/DPadLeft` (a two-button combination) for Pad1; it was already there before this
+  project (same line in Yamato PSX\work\duckstation\settings.ini, 2026-11-28). Not changed: the user's settings.
+
+**Needs the user**: whether to fix the Down binding in DuckStation; a play test on test_play.

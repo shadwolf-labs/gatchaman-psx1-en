@@ -5,6 +5,11 @@ screen, then carries on with that character's first stage. Choose any character:
 
 How to start: title screen -> Start -> GAME START (Circle) -> STAGE SELECT -> Circle. Circle moves the text on.
 
+Note: a jump disc plays its two scenes *instead of* the chosen character's opening briefing, then the game goes on
+normally, so later scenes repeat or come out of order (e.g. scene 1 shows again mid-stage). That is the test
+feature, not the translation. To play the story in its real order use the no-jump disc test_play
+(`python -X utf8 tools/build.py play`, same as a release build).
+
 | Group | Disc option | Scenes | What happens |
 |---|---|---|---|
 | 1 | --jump 0 | 0 Ken briefing, 1 Ken mid-mission | Galactor's "headquarters" in the mountains; the insect mecha; the giant mecha heads for ISO Headquarters |
