@@ -75,6 +75,8 @@ User fixed the Down binding and approved group 1 (title + scenes 0-1) and the st
 - Memory cards (save/load) were not separately play-tested by the user; the "no save file" screen was checked.
 
 - Pushed to github.com/shadwolf-labs/gatchaman-psx1-en (main, 14 commits, all shadwolf-labs) and tag v1.0.
-  No GitHub CLI on this PC, so the release page (with the .xdelta and README.txt) is made by the user on the website.
+- GitHub release v1.0 created with gh (user installed it; login taken from git's stored credentials):
+  https://github.com/shadwolf-labs/gatchaman-psx1-en/releases/tag/v1.0 - patch uploaded under a dotted name
+  (gh treats [ ] as a wildcard), README.txt updated to that name. Downloaded patch identical to the tested one.
 
-**Next step**: user creates the v1.0 release page with work/release/*[English 1.0].xdelta and README.txt.
+**Next step**: none; reopen only for bug reports or user changes (e.g. a memory-card save/load test).
