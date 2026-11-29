@@ -2,7 +2,7 @@
 # then compare the result with the expected translated disc.
 #   powershell -File tools\deltapatcher_test.ps1 -Source <image.bin> -Patch <file.xdelta> -Expected <target.bin> -Work <dir>
 param([string]$Source, [string]$Patch, [string]$Expected, [string]$Work,
-      [string]$Exe = "C:\Users\Tim\Downloads\windows_bin_x86_64\DeltaPatcher.exe")
+      [string]$Exe = (Join-Path $PSScriptRoot "..\..\..\..\windows_bin_x86_64\DeltaPatcher.exe"))
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 Add-Type @"
 using System; using System.Runtime.InteropServices; using System.Text;

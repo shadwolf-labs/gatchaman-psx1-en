@@ -64,5 +64,15 @@ User fixed the Down binding and approved group 1 (title + scenes 0-1) and the st
   Japanese / English / English as shown / where used). Not in git.
 - Deleted test_r1 and test_j13 (replaced by test_play, confirmed good by the user).
 
-**Next step**: review groups 2-8; see the boss title cards and the gallery notice in play; real-hardware check;
-release when the user says the game is done.
+
+## 2026-11-29 - Release 1.0
+- User: story, boss title cards and the gallery notice all good; "good for release".
+- tools/release.py 1.0: patch 0.66 MB (work/release/, with README.txt). The release disc is identical to test_play,
+  the disc the user played (MD5 aef32c56f9c0fd96d1315aa070c2d6f0). Applied with the real Delta Patcher to a copy of
+  the original: identical result (the test script missed Delta Patcher's "done" box; the file was checked by MD5).
+- Screenshots (screenshots/: title, stage select, story) taken while the game runs (no pause icon), README final.
+- tools/deltapatcher_test.ps1: Delta Patcher path made relative (it held the Windows user folder).
+- Memory cards (save/load) were not separately play-tested by the user; the "no save file" screen was checked.
+
+**Next step**: push to github.com/shadwolf-labs/gatchaman-psx1-en, tag v1.0, GitHub release with the patch and
+README.txt.

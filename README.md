@@ -3,11 +3,13 @@
 An English fan translation of *Kagaku Ninja-Tai Gatchaman: The Shooting* (科学忍者隊ガッチャマン THEシューティング,
 Bandai / D3 Publisher / Warashi, 2002, SLPS-03444) for the Sony PlayStation, by **shadwolf-labs**.
 
-**Status: in progress (not released yet).**
+**Version 1.0** - download the patch from the [Releases](https://github.com/shadwolf-labs/gatchaman-psx1-en/releases) page.
 
 ## Screenshots
 
-(title-screen screenshots go here at release)
+![Title screen](screenshots/title.png)
+![Stage select](screenshots/stage_select.png)
+![Story scene](screenshots/story.png)
 
 ## Translated
 
@@ -28,11 +30,17 @@ Apply the patch to the Redump dump of the game with [Delta Patcher](https://gith
 or another xdelta patcher, and keep your `.cue` next to the patched `.bin`. The patch refuses a file that is not
 the right dump.
 
+1. Make a copy of your `.bin` (the patcher may overwrite the file it patches).
+2. In Delta Patcher: "Original file" = your `.bin`, "XDelta patch" = the `.xdelta`, then "Apply patch".
+3. Load the `.cue` in your emulator, or burn the `.bin`/`.cue`.
+
 | Your copy | Size | CRC32 | MD5 |
 |---|---|---|---|
 | `Simple Character 2000 Series Vol. 08 - Kagaku Ninja-tai Gatchaman - The Shooting (Japan).bin` ([Redump](http://redump.org/disc/3420/)) | 176,863,344 | 8E2BD779 | c2c660722609393075a6c0273803c610 |
+| After patching (English 1.0) | 176,863,344 | 8DBE2BCC | aef32c56f9c0fd96d1315aa070c2d6f0 |
 
-The patched game is meant to run on a real PlayStation; it was tested in DuckStation.
+The patch was tested with Delta Patcher. The patched game was tested in DuckStation and is meant to run on a real
+PlayStation. (PCSX-Redux freezes on this game after the PlayStation logo, with or without the patch.)
 
 ## Building from source
 
@@ -48,3 +56,7 @@ Translation and hacking: shadwolf-labs.
 Fonts: DejaVu (see `tools/fonts/LICENSE_DEJAVU`).
 *Kagaku Ninja-Tai Gatchaman* © Tatsunoko Production; the game © Bandai / D3 Publisher / Warashi 2002. This is an
 unofficial fan project, not affiliated with the rights holders. Please own the original game.
+
+## Version history
+
+- 1.0 - First release.
