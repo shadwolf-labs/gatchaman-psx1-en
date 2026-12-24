@@ -3,6 +3,8 @@
 An English fan translation of *Kagaku Ninja-Tai Gatchaman: The Shooting* (科学忍者隊ガッチャマン THEシューティング,
 Bandai / D3 Publisher / Warashi, 2002, SLPS-03444) for the Sony PlayStation, by **shadwolf-labs**.
 
+**Also known as:** Kagaku Ninja-Tai Gatchaman, Battle of the Planets. **Platform:** PlayStation (PS1 / PSX).
+
 **Version 1.0** - download the patch from the [Releases](https://github.com/shadwolf-labs/gatchaman-psx1-en/releases) page.
 
 ## Screenshots
